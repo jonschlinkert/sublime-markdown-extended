@@ -1759,10 +1759,10 @@
                   )
                 )
                 | \1\1                # Must be bold closer
-                | (?!(?&lt;=\S)\1(?=([,;'"/\.\?\!\:\-\(\)\[\]])?[ \n\r\Z])).            # Everything besides
+                | (?!(?&lt;=\S)\1).            # Everything besides
                                   # style closer
               )++
-              (?&lt;=\S)\1(?=([,;'"/\.\?\!\:\-\(\)\[\]])?[ \n\r\Z])               # Close
+              (?&lt;=\S)\1               # Close
             )
           </string>
       <key>captures</key>
@@ -1774,7 +1774,7 @@
         </dict>
       </dict>
       <key>end</key>
-      <string>(?&lt;=\S)(\1)((?!\1)|(?=\1\1))(?=([,;'"/\.\?\!\:\-\(\)\[\]])?[ \r\n\t\Z])</string>
+      <string>(?&lt;=\S)(\1)((?!\1)|(?=\1\1))</string>
       <key>name</key>
       <string>markup.italic.markdown</string>
       <key>patterns</key>
