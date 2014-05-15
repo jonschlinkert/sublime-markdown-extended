@@ -1787,6 +1787,10 @@
           <key>include</key>
           <string>#link-ref</string>
         </dict>
+        <dict>
+          <key>include</key>
+          <string>text.tex.latex</string>
+        </dict>
       </array>
     </dict>
     <key>italic</key>
