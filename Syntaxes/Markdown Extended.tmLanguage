@@ -1148,6 +1148,10 @@
           <key>include</key>
           <string>text.html.handlebars</string>
         </dict>
+        <dict>
+          <key>include</key>
+          <string>text.tex.latex</string>
+        </dict>
       </array>
     </dict>
 
