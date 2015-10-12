@@ -57,6 +57,8 @@ If you use [assemble](http://assemble.io) for generating documentation, sites or
 * Syntax highlighting for URLs in text which is auto-linked by GFM
 * Proper syntax highlighting for bullets and numbers in ordered/unordered lists
 * Proper syntax highlighting for bold and italics by ignoring multiple underscores in words
+* Ruby syntax highlighting support for .md.erb files (popular with static site generators such as [Middleman](https://github.com/middleman/middleman))
+* Highlighting of `{:.class}`-style inline attributes, supported by some Markdown parsers
 
 
 ## Markdown Enhancements

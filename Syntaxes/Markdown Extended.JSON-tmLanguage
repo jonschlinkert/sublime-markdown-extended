@@ -4,6 +4,7 @@
         "markdown",
         "markdn",
         "md.hbs",
+        "md.erb",
         "md"
     ],
     "foldingStartMarker": "(?x)\n    (<(?i:head|body|table|thead|tbody|tfoot|tr|div|select|fieldset|style|script|ul|ol|form|dl)\\b.*?>\n    |<!--(?!.*-->)\n    |\\{\\s*($|\\?>\\s*$|//|/\\*(.*\\*/\\s*$|(?!.*?\\*/)))\n    )",
@@ -38,6 +39,26 @@
             "patterns": [
                 {
                     "include": "source.json"
+                }
+            ]
+        },
+        {
+            "begin": "<%\\s",
+            "end": "%>$",
+            "name": "markup.raw.ruby.erb",
+            "patterns": [
+                {
+                    "include": "source.ruby"
+                }
+            ]
+        },
+        {
+            "begin": "\\{:",
+            "end": "\\}",
+            "name": "markup.raw.markdown-extension.inline.attribute",
+            "patterns": [
+                {
+                    "include": "source.css"
                 }
             ]
         },
@@ -1078,6 +1099,16 @@
             "match": "\\!(\\[)((?<square>[^\\[\\]\\\\]|\\\\.|\\[\\g<square>*+\\])*+)(\\])[ ]?(\\[)(.*?)(\\])",
             "name": "meta.image.reference.markdown"
         },
+        "attribute-inline": {
+            "begin": "\\{:(.+?)\\}",
+            "end": "$",
+            "name": "markup.raw.inline.markdown",
+            "captures": {
+                "1": {
+                    "name": "entity.selector.css"
+                }
+            }
+        },
         "inline": {
             "patterns": [
                 {
@@ -1121,6 +1152,9 @@
                 },
                 {
                     "include": "#link-ref"
+                },
+                {
+                    "include": "#attribute-inline"
                 }
             ]
         },
