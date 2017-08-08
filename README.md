@@ -116,6 +116,7 @@ Note that in order for a language to be highlighted properly, you must have the 
 * `ejs`
 * `erlang`
 * `underscore`
+* `glsl`
 * `go`
 * `graphql`
 * `lodash`
