@@ -120,6 +120,7 @@ Note that in order for a language to be highlighted properly, you must have the 
 * `graphql`
 * `lodash`
 * `handlebars|hbs`: requires the Sublime Text [Handlebars](https://github.com/daaain/Handlebars) package
+* `haskell`
 * `html|html5`
 * `ini`
 * `jade`
