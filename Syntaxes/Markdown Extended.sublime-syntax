@@ -815,56 +815,56 @@ contexts:
   pandoc-figref:
     - match: '(\[)(-?@fig:)(\S*)(\])|(?<=\s|^)(@fig:)(\S*)(?=\s)'
       captures:
-        0: fig.ref.pandoc
-        1: fig.ref.begin.pandoc
-        2: fig.ref.type.pandoc
-        3: fig.ref.desc.pandoc
-        4: fig.ref.end.pandoc
-        5: fig.ref.type.pandoc
-        6: fig.ref.desc.pandoc
+        0: figref.pandoc
+        1: punctuation.figref.begin.pandoc
+        2: punctuation.string.other.figref.type.pandoc
+        3: string.other.figref.desc.pandoc
+        4: punctuation.figref.end.pandoc
+        5: string.other.figref.type.pandoc
+        6: string.other.figref.desc.pandoc
   pandoc-secref:
     - match: '(\[)(-?@sec:)(\S*)(\])|(?<=\s|^)(@sec:)(\S*)(?=\s)'
       captures:
-        0: sec.ref.pandoc
-        1: sec.ref.begin.pandoc
-        2: sec.ref.type.pandoc
-        3: sec.ref.desc.pandoc
-        4: sec.ref.end.pandoc
-        5: sec.ref.type.pandoc
-        6: sec.ref.desc.pandoc
+        0: secref.pandoc
+        1: punctuation.secref.begin.pandoc
+        2: string.other.secref.type.pandoc
+        3: string.other.secref.desc.pandoc
+        4: punctuation.secref.end.pandoc
+        5: string.other.secref.type.pandoc
+        6: string.other.secref.desc.pandoc
   pandoc-eqref:
     - match: '(\[)(-?@eq:)(\S*)(\])|(?<=\s|^)(@eq:)(\S*)(?=\s)'
       captures:
-        0: eq.ref.pandoc
-        1: eq.ref.begin.pandoc
-        2: eq.ref.type.pandoc
-        3: eq.ref.desc.pandoc
-        4: eq.ref.end.pandoc
-        5: eq.ref.type.pandoc
-        6: eq.ref.desc.pandoc
+        0: eqref.pandoc
+        1: punctuation.eqref.begin.pandoc
+        2: string.other.eqref.type.pandoc
+        3: string.other.eqref.desc.pandoc
+        4: punctuation.eqref.end.pandoc
+        5: string.other.eqref.type.pandoc
+        6: string.other.eqref.desc.pandoc
   pandoc-tblref:
     - match: '(\[)(-?@tbl:)(\S*)(\])|(?<=\s|^)(@tbl:)(\S*)(?=\s)'
       captures:
-        0: tbl.ref.pandoc
-        1: tbl.ref.begin.pandoc
-        2: tbl.ref.type.pandoc
-        3: tbl.ref.desc.pandoc
-        4: tbl.ref.end.pandoc
-        5: tbl.ref.type.pandoc
-        6: tbl.ref.desc.pandoc
+        0: tblref.pandoc
+        1: punctuation.tblref.begin.pandoc
+        2: string.other.tblref.type.pandoc
+        3: string.other.tblref.desc.pandoc
+        4: punctuation.tblref.end.pandoc
+        5: string.other.tblref.type.pandoc
+        6: string.other.tblref.desc.pandoc
 
   pandoc-tbllabel:
-    - match: '(\:)(.*?)(\{)(\#tbl:)(\S+)(\})'
+    - match: '(Table:|\:)(.*?)(\{)(\#tbl:)(\S+)(\})'
       captures:
         0: table.pandoc
         1: punctuation.table.begin.pandoc
-        2: string.other.tablelabel.header.pandoc
-        3: punctuation.tablelabel.begin.pandoc
-        4: string.other.tablelabel.type.pandoc
-        5: string.other.tablelabel.name.pandoc
-        6: punctuation.tablelabel.end.pandoc
+        2: string.other.tbllabel.header.pandoc
+        3: punctuation.tbllabel.begin.pandoc
+        4: string.other.tbllabel.type.pandoc
+        5: string.other.tbllabel.name.pandoc
+        6: punctuation.tbllabel.end.pandoc
 
-  eqlabel:
+  pandoc-eqlabel:
     - match: '(?<=\\\] )(\{)(\#eq:)(\S+)(\})((?= \w)|(?=\s))'
       captures:
         0: eqlabel.pandoc
@@ -873,6 +873,22 @@ contexts:
         3: string.other.eqlabel.name.pandoc
         4: punctuation.eqlabel.end.pandoc
 
+  pandoc-citation:
+    - match: '(?<!\!)(\[)(\w*\s*)?(@)(?!fig:)(?!eq:)(?!tbl:)(.*)(?:(\, )(?:(?:(.*?)(; )(.*?)(]))|(?:(.*?)(])))|(]))'
+      captures:
+        0: punctuation.citation.pandoc
+        1: punctuation.citation.begin.pandoc
+        2: string.other.citation.pre.pandoc
+        3: punctuation.citation.at.pandoc
+        4: string.other.citation.name.pandoc
+        5: punctuation.citation.comma.pandoc
+        6: punctuation.citation.post.pandoc
+        7: punctuation.citation.semicomma.pandoc
+        8: string.other.citation.multi.pandoc
+        9: punctuation.citation.end.pandoc
+        10: string.other.citation.post.pandoc
+        11: punctuation.citation.end.pandoc
+        12: punctuation.citation.end.pandoc
 
   ampersand:
     - match: "&(?!([a-zA-Z0-9]+|#[0-9]+|#x[0-9a-fA-F]+);)"
@@ -1013,10 +1029,11 @@ contexts:
   pandoc-seclabel:
     - match: '(\{)(#sec:)(.*)(\})'
       captures:
-        0: seclabel.begin.pandoc
-        1: seclabel.seclabel.pandoc
-        2: seclabel.name.pandoc
-        3: seclabel.end.pandoc
+        0: seclabel.pandoc
+        1: punctuation.seclabel.begin.pandoc
+        2: seclabel.seclabel.pandoc
+        3: seclabel.name.pandoc
+        4: punctuation.seclabel.end.pandoc
 
   heading:
     - match: '\G(#{1})(?!#)\s*(?=\S)'
@@ -1138,6 +1155,7 @@ contexts:
     - include: pandoc-tbllabel
     - include: pandoc-eqlabel
     - include: pandoc-seclabel
+    - include: pandoc-citation
 
     - include: escape
     - include: ampersand
