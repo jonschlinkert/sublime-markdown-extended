@@ -812,7 +812,7 @@ contexts:
         - match: "--"
           scope: invalid.illegal.bad-comments-or-CDATA.html
 
-  figref:
+  pandoc-figref:
     - match: '(\[)(-?@fig:)(\S*)(\])|(?<=\s|^)(@fig:)(\S*)(?=\s)'
       captures:
         0: fig.ref.pandoc
@@ -822,7 +822,7 @@ contexts:
         4: fig.ref.end.pandoc
         5: fig.ref.type.pandoc
         6: fig.ref.desc.pandoc
-  secref:
+  pandoc-secref:
     - match: '(\[)(-?@sec:)(\S*)(\])|(?<=\s|^)(@sec:)(\S*)(?=\s)'
       captures:
         0: sec.ref.pandoc
@@ -832,7 +832,7 @@ contexts:
         4: sec.ref.end.pandoc
         5: sec.ref.type.pandoc
         6: sec.ref.desc.pandoc
-  eqref:
+  pandoc-eqref:
     - match: '(\[)(-?@eq:)(\S*)(\])|(?<=\s|^)(@eq:)(\S*)(?=\s)'
       captures:
         0: eq.ref.pandoc
@@ -842,7 +842,7 @@ contexts:
         4: eq.ref.end.pandoc
         5: eq.ref.type.pandoc
         6: eq.ref.desc.pandoc
-  tblref:
+  pandoc-tblref:
     - match: '(\[)(-?@tbl:)(\S*)(\])|(?<=\s|^)(@tbl:)(\S*)(?=\s)'
       captures:
         0: tbl.ref.pandoc
@@ -853,7 +853,7 @@ contexts:
         5: tbl.ref.type.pandoc
         6: tbl.ref.desc.pandoc
 
-  pandoc-table-captions:
+  pandoc-tbllabel:
     - match: '(\:)(.*?)(\{)(\#tbl:)(\S+)(\})'
       captures:
         0: table.pandoc
@@ -1009,6 +1009,15 @@ contexts:
   escape:
     - match: '\\[-`*_#+.!(){}\[\]\\>]'
       scope: constant.character.escape.markdown
+
+  pandoc-seclabel:
+    - match: '(\{)(#sec:)(.*)(\})'
+      captures:
+        0: seclabel.begin.pandoc
+        1: seclabel.seclabel.pandoc
+        2: seclabel.name.pandoc
+        3: seclabel.end.pandoc
+
   heading:
     - match: '\G(#{1})(?!#)\s*(?=\S)'
       captures:
@@ -1122,13 +1131,13 @@ contexts:
         6: constant.other.reference.link.markdown
         7: punctuation.definition.constant.markdown
   inline:
-    - include: figref
-    - include: secref
-    - include: eqref
-    - include: tblref
-
-    - include: pandoc-table-captions
-    - include: eqlabel
+    - include: pandoc-figref
+    - include: pandoc-secref
+    - include: pandoc-eqref
+    - include: pandoc-tblref
+    - include: pandoc-tbllabel
+    - include: pandoc-eqlabel
+    - include: pandoc-seclabel
 
     - include: escape
     - include: ampersand
