@@ -1074,7 +1074,7 @@ contexts:
     - match: |-
         (?x:
          \!              # Images start with !
-         (\[)((?<square>[^\[\]\\]|\\.|\[\g<square>*+\])*+)(\])
+         (\[)((?<square>[^\[\]\\]|\\.|\[(\g<square>*+)\])*+)(\])
                        # Match the link text.
          ([ ])?            # Space not allowed
          (\()            # Opening paren for url
@@ -1086,24 +1086,31 @@ contexts:
            )?            # Title is optional
            \s*           # Optional whitespace
          (\))
-        )
+        )(?:(\{)((\#fig:)(\S+)(?:(\ )(\S+))?)(\}))?
       scope: meta.image.inline.markdown
       captures:
         1: punctuation.definition.string.begin.markdown
         2: string.other.link.description.markdown
-        4: punctuation.definition.string.end.markdown
-        5: invalid.illegal.whitespace.markdown
-        6: punctuation.definition.metadata.markdown
-        7: punctuation.definition.link.markdown
-        8: markup.underline.link.image.markdown
-        9: punctuation.definition.link.markdown
-        10: string.other.link.description.title.markdown
-        11: punctuation.definition.string.markdown
+        4: ref.link.description.markdown
+        5: punctuation.definition.string.end.markdown
+        6: invalid.illegal.whitespace.markdown
+        7: punctuation.definition.metadata.markdown
+        8: punctuation.definition.link.markdown
+        9: markup.underline.link.image.markdown
+        10: punctuation.definition.link.markdown
+        11: string.other.link.description.title.markdown
         12: punctuation.definition.string.markdown
-        13: string.other.link.description.title.markdown
-        14: punctuation.definition.string.markdown
+        13: punctuation.definition.string.markdown
+        14: string.other.link.description.title.markdown
         15: punctuation.definition.string.markdown
-        16: punctuation.definition.metadata.markdown
+        16: punctuation.definition.string.markdown
+        17: punctuation.definition.metadata.markdown
+        18: punctuation.figlabel.begin.pandoc
+        19: string.other.figlabel.pandoc
+        20: string.other.figlabel.type.pandoc
+        21: string.other.figlabel.name.pandoc
+        23: string.other.figlabel.attributes.pandoc
+        24: punctuation.figlabel.end.pandoc
   image-ref:
     - match: '\!(\[)((?<square>[^\[\]\\]|\\.|\[\g<square>*+\])*+)(\])[ ]?(\[)(.*?)(\])'
       scope: meta.image.reference.markdown
