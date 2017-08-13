@@ -853,6 +853,17 @@ contexts:
         5: tbl.ref.type.pandoc
         6: tbl.ref.desc.pandoc
 
+  pandoc-table-captions:
+    - match: '(\:)(.*?)(\{)(\#tbl:)(\S+)(\})'
+      captures:
+        0: table.pandoc
+        1: punctuation.table.begin.pandoc
+        2: string.other.tablelabel.header.pandoc
+        3: punctuation.tablelabel.begin.pandoc
+        4: string.other.tablelabel.type.pandoc
+        5: string.other.tablelabel.name.pandoc
+        6: punctuation.tablelabel.end.pandoc
+
   ampersand:
     - match: "&(?!([a-zA-Z0-9]+|#[0-9]+|#x[0-9a-fA-F]+);)"
       comment: |
@@ -1098,6 +1109,8 @@ contexts:
     - include: secref
     - include: eqref
     - include: tblref
+
+    - include: pandoc-table-captions
 
     - include: escape
     - include: ampersand
