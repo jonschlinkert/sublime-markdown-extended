@@ -811,6 +811,48 @@ contexts:
           pop: true
         - match: "--"
           scope: invalid.illegal.bad-comments-or-CDATA.html
+
+  figref:
+    - match: '(\[)(-?@fig:)(\S*)(\])|(?<=\s|^)(@fig:)(\S*)(?=\s)'
+      captures:
+        0: fig.ref.pandoc
+        1: fig.ref.begin.pandoc
+        2: fig.ref.type.pandoc
+        3: fig.ref.desc.pandoc
+        4: fig.ref.end.pandoc
+        5: fig.ref.type.pandoc
+        6: fig.ref.desc.pandoc
+  secref:
+    - match: '(\[)(-?@sec:)(\S*)(\])|(?<=\s|^)(@sec:)(\S*)(?=\s)'
+      captures:
+        0: sec.ref.pandoc
+        1: sec.ref.begin.pandoc
+        2: sec.ref.type.pandoc
+        3: sec.ref.desc.pandoc
+        4: sec.ref.end.pandoc
+        5: sec.ref.type.pandoc
+        6: sec.ref.desc.pandoc
+  eqref:
+    - match: '(\[)(-?@eq:)(\S*)(\])|(?<=\s|^)(@eq:)(\S*)(?=\s)'
+      captures:
+        0: eq.ref.pandoc
+        1: eq.ref.begin.pandoc
+        2: eq.ref.type.pandoc
+        3: eq.ref.desc.pandoc
+        4: eq.ref.end.pandoc
+        5: eq.ref.type.pandoc
+        6: eq.ref.desc.pandoc
+  tblref:
+    - match: '(\[)(-?@tbl:)(\S*)(\])|(?<=\s|^)(@tbl:)(\S*)(?=\s)'
+      captures:
+        0: tbl.ref.pandoc
+        1: tbl.ref.begin.pandoc
+        2: tbl.ref.type.pandoc
+        3: tbl.ref.desc.pandoc
+        4: tbl.ref.end.pandoc
+        5: tbl.ref.type.pandoc
+        6: tbl.ref.desc.pandoc
+
   ampersand:
     - match: "&(?!([a-zA-Z0-9]+|#[0-9]+|#x[0-9a-fA-F]+);)"
       comment: |
@@ -1052,6 +1094,11 @@ contexts:
         6: constant.other.reference.link.markdown
         7: punctuation.definition.constant.markdown
   inline:
+    - include: figref
+    - include: secref
+    - include: eqref
+    - include: tblref
+
     - include: escape
     - include: ampersand
     - include: bracket
