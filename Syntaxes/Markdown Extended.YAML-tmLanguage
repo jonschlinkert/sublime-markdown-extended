@@ -148,7 +148,7 @@ patterns:
   - include: source.graphql
 
 - name: markup.raw.block.markdown markup.raw.block.fenced.markdown
-  begin: (```|~~~|{%\s*highlight)\s*(hbs|handlebars|html|html5)\s*((?:linenos\s*)?%})?$
+  begin: (```|~~~|{%\s*highlight)\s*(hbs|handlebars|html|html5|vue)\s*((?:linenos\s*)?%})?$
   end: (```|~~~|{%\s*endhighlight\s*%})\n
   captures:
     '1': {name: punctuation.definition.fenced.markdown}

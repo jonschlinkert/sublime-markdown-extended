@@ -149,6 +149,7 @@ Note that in order for a language to be highlighted properly, you must have the 
 * `swift`
 * `swig`
 * `liquid`
+* `vue`
 * `xml`
 * `yaml`
 * `yaml front matter`
