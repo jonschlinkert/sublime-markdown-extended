@@ -929,7 +929,7 @@
         {
             "name": "markup.raw.block.markdown markup.raw.block.fenced.markdown", 
             "end": "(```|~~~|{%\\s*endhighlight\\s*%})\\n", 
-            "begin": "(```|~~~|{%\\s*highlight)\\s*(hbs|handlebars|html|html5)\\s*((?:linenos\\s*)?%})?$", 
+            "begin": "(```|~~~|{%\\s*highlight)\\s*(hbs|handlebars|html|html5|vue)\\s*((?:linenos\\s*)?%})?$", 
             "patterns": [
                 {
                     "include": "text.html.basic"
