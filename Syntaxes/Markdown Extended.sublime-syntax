@@ -9,6 +9,12 @@ file_extensions:
   - md.hbs
   - md
 scope: text.html.markdown
+variables:
+  # A closing fence sits alone on its line: the same run of backticks/tildes that
+  # opened the block (or a longer one), or a Jekyll/Liquid endhighlight tag.
+  # Used as an embed escape, so it ends the block however deep the embedded
+  # language's own context stack is.
+  fenced_code_block_end: '^[ \t]*(\1[`~]*|{%\s*endhighlight\s*%})[ \t]*$\n?'
 contexts:
   main:
     - match: (?=(?<!\s)---(\s*coffee|\s*json)?\n$)
@@ -68,655 +74,522 @@ contexts:
         - include: block_raw
         - include: heading
         - include: separator
-    - match: '(```|~~~|{%\s*highlight)\s*(c)\s*((?:linenos\s*)?%})?$'
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(c)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.c
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.c
-    - match: '(```|~~~|{%\s*highlight)\s*(cpp)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.c
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(cpp)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.c++
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.c++
-    - match: '(```|~~~|{%\s*highlight)\s*(coffee|coffeescript)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.c++
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(coffee|coffeescript)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.coffee
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.coffee
-    - match: '(```|~~~|{%\s*highlight)\s*(jade)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.coffee
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(jade)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.jade
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.jade
-    - match: '(```|~~~|{%\s*highlight)\s*(css)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.jade
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(css)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.css
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.css
-    - match: '(```|~~~|{%\s*highlight)\s*(csharp)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.css
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(csharp)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.cs
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.cs
-    - match: '(```|~~~|{%\s*highlight)\s*(ejs|underscore|lodash)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.cs
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(ejs|underscore|lodash)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.ejs
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.ejs
-    - match: '(```|~~~|{%\s*highlight)\s*(erlang)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.ejs
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(erlang)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.erlang
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.erlang
-    - match: '(```|~~~|{%\s*highlight)\s*(diff)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.erlang
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(diff)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.diff
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.diff
-    - match: '(```|~~~|{%\s*highlight)\s*(go|golang)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.diff
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(go|golang)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.go
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.go
-    - match: '(```|~~~|{%\s*highlight)\s*(graphql)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.go
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(graphql)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.graphql
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.graphql
-    - match: '(```|~~~|{%\s*highlight)\s*(hbs|handlebars|html|html5)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.graphql
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(hbs|handlebars|html|html5)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: text.html.basic
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:text.html.basic
-        - include: scope:text.html.handlebars
-    - match: '(```|~~~|{%\s*highlight)\s*(ini)\s*((?:linenos\s*)?%})?$'
+      embed: fenced-code-block-text-html-basic
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown text.html.basic
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(ini)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.ini
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.ini
-    - match: '(```|~~~|{%\s*highlight)\s*(java)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.ini
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(java)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.java
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.java
-    - match: '(```|~~~|{%\s*highlight)\s*(javascript|js)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.java
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(javascript|js)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.js
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.js
-    - match: '(```|~~~|{%\s*highlight)\s*(json)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.js
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(json)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.json
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.json
-    - match: '(```|{%\s*highlight)\s*(julia|jl)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.json
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|{%\s*highlight)\s*(julia|jl)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.julia
-        - match: '(```|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.julia
-    - match: '(```|{%\s*highlight)\s*(less)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.julia
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|{%\s*highlight)\s*(less)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.css.less
-        - match: '(```|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.css.less
-    - match: '(```|~~~|{%\s*highlight)\s*(ls|livescript|LiveScript)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.css.less
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(ls|livescript|LiveScript)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.livescript
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.livescript
-    - match: '(```|~~~|{%\s*highlight)\s*(lua)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.livescript
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(lua)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.lua
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.lua
-    - match: '(```|~~~|{%\s*highlight)\s*(md|markdown)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.lua
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(md|markdown)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: text.html.markdown
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:text.html.markdown
-    - match: '(```|~~~|{%\s*highlight)\s*(nginx)\s*((?:linenos\s*)?%})?$'
+      embed: scope:text.html.markdown
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(nginx)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.nginx
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.nginx
-    - match: '(```|~~~|{%\s*highlight)\s*(swift)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.nginx
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(swift)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.swift
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.swift
-    - match: '(```|~~~|{%\s*highlight)\s*(obj(?:ective\-|)c)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.swift
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(obj(?:ective\-|)c)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.objc
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.objc
-    - match: '(```|~~~|{%\s*highlight)\s*(obj(?:ective\-|)c\+\+)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.objc
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(obj(?:ective\-|)c\+\+)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.objc++
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.objc++
-    - match: '(```|~~~|{%\s*highlight)\s*(perl)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.objc++
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(perl)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.perl
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.perl
-    - match: '(```|~~~|{%\s*highlight)\s*(php)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.perl
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(php)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.php
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.php
-    - match: '(```|~~~|{%\s*highlight)\s*(python)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.php
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(python)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.python
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.python
-    - match: '(```|~~~)\s*\{?\s*(r)(?:[ \},].*$|\}?$)'
+      embed: scope:source.python
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,})\s*\{?\s*(r)(?:[ \},].*$|\}?$)'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.r
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.r
-    - match: '(```|~~~|{%\s*highlight)\s*(ruby)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.r
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(ruby)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.ruby
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.ruby
-    - match: '(```|~~~|{%\s*highlight)\s*(rails|erb|html\+ruby)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.ruby
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(rails|erb|html\+ruby)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - match: ''
-          push:
-            - meta_content_scope: text.html.ruby
-            - include: scope:text.html.ruby
-          with_prototype:
-            - match: '(?=(```|~~~|{%\s*endhighlight\s*%})\n)'
-              pop: true
-    - match: '(```|~~~|{%\s*highlight)\s*(rust)\s*((?:linenos\s*)?%})?$'
+      embed: scope:text.html.ruby
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(rust)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.rust
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.rust
-    - match: '(```|~~~|{%\s*highlight)\s*(sass)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.rust
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(sass)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.sass
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.sass
-    - match: '(```|~~~|{%\s*highlight)\s*(scala)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.sass
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(scala)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.scala
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.scala
-    - match: '(```|~~~|{%\s*highlight)\s*(scss)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.scala
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(scss)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.scss
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.scss
-    - match: '(```|~~~|{%\s*highlight)\s*(sh|shell|bash)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.scss
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(sh|shell|bash)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.shell
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.shell
-    - match: '(```|~~~|{%\s*highlight)\s*(sql|mysql|ddl|dml)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.shell
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(sql|mysql|ddl|dml)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.sql
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.sql
-    - match: '(```|~~~|{%\s*highlight)\s*(postgresql|postgres|pgsql)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.sql
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(postgresql|postgres|pgsql)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.pgsql
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.pgsql
-    - match: '(```|~~~|{%\s*highlight)\s*(styl)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.pgsql
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(styl)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.stylus
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.stylus
-    - match: '(```|~~~|{%\s*highlight)\s*(swig|liquid)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.stylus
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(swig|liquid)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: text.html.swig
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:text.html.swig
-    - match: '(```|~~~|{%\s*highlight)\s*(xml)\s*((?:linenos\s*)?%})?$'
+      embed: scope:text.html.swig
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(xml)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: text.xml
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:text.xml
-    - match: '(```|~~~|{%\s*highlight)\s*(yaml)\s*((?:linenos\s*)?%})?$'
+      embed: scope:text.xml
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(yaml)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - meta_content_scope: source.yaml
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
-        - include: scope:source.yaml
-    - match: '(```|~~~|{%\s*highlight)\s*(\w*)\s*((?:linenos\s*)?%})?$'
+      embed: scope:source.yaml
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
+    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(\w*)\s*((?:linenos\s*)?%})?$'
+      scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      push:
-        - meta_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
-        - match: '(```|~~~|{%\s*endhighlight\s*%})\n'
-          captures:
-            1: punctuation.definition.fenced.markdown
-            2: variable.language.fenced.markdown
-            3: punctuation.definition.fenced.markdown
-          pop: true
+      embed: fenced-code-block-plain
+      embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
+      escape: '{{fenced_code_block_end}}'
+      escape_captures:
+        0: markup.raw.block.markdown markup.raw.block.fenced.markdown
+        1: punctuation.definition.fenced.markdown
     - match: '^[ ]{0,3}([*+-])(?=\s)'
       captures:
         1: punctuation.definition.list_item.markdown
@@ -801,6 +674,12 @@ contexts:
           captures:
             1: punctuation.definition.heading.markdown
 
+  fenced-code-block-plain:
+    # Fences without a known language: no highlighting, the escape ends the block.
+    - meta_include_prototype: false
+  fenced-code-block-text-html-basic:
+    - include: scope:text.html.basic
+    - include: scope:text.html.handlebars
   html_comment:
     - match: <!--
       captures:
