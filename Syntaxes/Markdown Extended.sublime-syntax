@@ -10,11 +10,13 @@ file_extensions:
   - md
 scope: text.html.markdown
 variables:
+  # Fences may be indented by at most 3 spaces (CommonMark); deeper indentation is
+  # content, e.g. a ``` inside a Python docstring.
   # A closing fence sits alone on its line: the same run of backticks/tildes that
   # opened the block (or a longer one), or a Jekyll/Liquid endhighlight tag.
   # Used as an embed escape, so it ends the block however deep the embedded
   # language's own context stack is.
-  fenced_code_block_end: '^[ \t]*(\1[`~]*|{%\s*endhighlight\s*%})[ \t]*$\n?'
+  fenced_code_block_end: '^[ ]{0,3}(\1[`~]*|{%\s*endhighlight\s*%})[ \t]*$\n?'
 contexts:
   main:
     - match: (?=(?<!\s)---(\s*coffee|\s*json)?\n$)
