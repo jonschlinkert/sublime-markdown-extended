@@ -22,6 +22,9 @@ variables:
   # Used as an embed escape, so it ends the block however deep the embedded
   # language's own context stack is.
   fenced_code_block_end: '^[ ]{0,3}(\1[`~]*|{%\s*endhighlight\s*%})[ \t]*$\n?'
+  # Front matter ends at a --- line in the first column (as in Jekyll), so an
+  # indented --- inside a YAML block scalar stays content.
+  front_matter_end: '^---[ \t]*$\n?'
 contexts:
   main:
     - match: (?=(?<!\s)---(\s*coffee|\s*json)?\n$)
@@ -29,29 +32,29 @@ contexts:
     - match: ""
       set: body
   front-matter:
+    # The closing --- is an embed escape, so front matter ends there even when
+    # its content is incomplete (an unterminated string, an unclosed brace).
     - match: ^\s*---\s*$
-      with_prototype:
-        - include: scope:source.yaml#prototype
-      push:
-        - meta_scope: markup.raw.yaml.front-matter
-        - meta_content_scope: source.yaml
-        - match: ^\s*---\s*
-          pop: true
-        - include: scope:source.yaml
+      scope: markup.raw.yaml.front-matter
+      embed: scope:source.yaml
+      embed_scope: markup.raw.yaml.front-matter
+      escape: '{{front_matter_end}}'
+      escape_captures:
+        0: markup.raw.yaml.front-matter
     - match: ^\s*---\s*coffee\s*$
-      push:
-        - meta_scope: markup.raw.coffee.front-matter
-        - meta_content_scope: source.coffee
-        - match: ^\s*---\s*
-          pop: true
-        - include: scope:source.coffee
+      scope: markup.raw.coffee.front-matter
+      embed: scope:source.coffee
+      embed_scope: markup.raw.coffee.front-matter
+      escape: '{{front_matter_end}}'
+      escape_captures:
+        0: markup.raw.coffee.front-matter
     - match: ^\s*---\s*json\s*$
-      push:
-        - meta_scope: markup.raw.json.front-matter
-        - meta_content_scope: source.json
-        - match: ^\s*---\s*
-          pop: true
-        - include: scope:source.json
+      scope: markup.raw.json.front-matter
+      embed: scope:source.json
+      embed_scope: markup.raw.json.front-matter
+      escape: '{{front_matter_end}}'
+      escape_captures:
+        0: markup.raw.json.front-matter
     - match: ""
       pop: true
       set: body
