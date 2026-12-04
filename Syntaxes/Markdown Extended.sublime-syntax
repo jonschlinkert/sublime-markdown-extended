@@ -76,7 +76,7 @@ contexts:
         - include: block_raw
         - include: heading
         - include: separator
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(c)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(c)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -88,7 +88,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(cpp)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(cpp)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -100,7 +100,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(coffee|coffeescript)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(coffee|coffeescript)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -112,7 +112,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(jade)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(jade)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -124,7 +124,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(css)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(css)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -136,7 +136,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(csharp)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(csharp)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -148,7 +148,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(ejs|underscore|lodash)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(ejs|underscore|lodash)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -160,7 +160,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(erlang)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(erlang)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -172,7 +172,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(diff)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(diff)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -184,7 +184,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(go|golang)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(go|golang)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -196,7 +196,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(graphql)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(graphql)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -208,7 +208,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(hbs|handlebars|html|html5)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(hbs|handlebars|html|html5)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -220,7 +220,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(ini)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(ini)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -232,7 +232,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(java)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(java)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -244,7 +244,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(javascript|js)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(javascript|js)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -256,7 +256,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(json)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(json)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -268,7 +268,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|{%\s*highlight)\s*(julia|jl)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|{%\s*highlight)\s*(julia|jl)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -280,7 +280,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|{%\s*highlight)\s*(less)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|{%\s*highlight)\s*(less)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -292,7 +292,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(ls|livescript|LiveScript)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(ls|livescript|LiveScript)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -304,7 +304,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(lua)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(lua)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -316,7 +316,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(md|markdown)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(md|markdown)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -328,7 +328,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(nginx)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(nginx)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -340,7 +340,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(swift)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(swift)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -352,7 +352,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(obj(?:ective\-|)c)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(obj(?:ective\-|)c)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -364,7 +364,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(obj(?:ective\-|)c\+\+)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(obj(?:ective\-|)c\+\+)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -376,7 +376,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(perl)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(perl)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -388,7 +388,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(php)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(php)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -400,7 +400,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(python)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(python)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -412,7 +412,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,})\s*\{?\s*(r)(?:[ \},].*$|\}?$)'
+    - match: '^[ ]{0,3}(`{3,}|~{3,})\s*\{?\s*(r)(?:[ \},].*$|\}?$)'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -424,7 +424,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(ruby)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(ruby)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -436,7 +436,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(rails|erb|html\+ruby)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(rails|erb|html\+ruby)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -448,7 +448,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(rust)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(rust)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -460,7 +460,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(sass)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(sass)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -472,7 +472,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(scala)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(scala)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -484,7 +484,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(scss)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(scss)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -496,7 +496,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(sh|shell|bash)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(sh|shell|bash)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -508,7 +508,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(sql|mysql|ddl|dml)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(sql|mysql|ddl|dml)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -520,7 +520,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(postgresql|postgres|pgsql)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(postgresql|postgres|pgsql)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -532,7 +532,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(styl)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(styl)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -544,7 +544,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(swig|liquid)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(swig|liquid)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -556,7 +556,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(xml)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(xml)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -568,7 +568,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(yaml)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(yaml)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
@@ -580,7 +580,7 @@ contexts:
       escape_captures:
         0: markup.raw.block.markdown markup.raw.block.fenced.markdown
         1: punctuation.definition.fenced.markdown
-    - match: '(`{3,}|~{3,}|{%\s*highlight)\s*(\w*)\s*((?:linenos\s*)?%})?$'
+    - match: '^[ ]{0,3}(`{3,}|~{3,}|{%\s*highlight)\s*(\w*)\s*((?:linenos\s*)?%})?$'
       scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       captures:
         1: punctuation.definition.fenced.markdown
