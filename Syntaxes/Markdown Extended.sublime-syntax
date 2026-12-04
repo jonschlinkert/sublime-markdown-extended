@@ -450,7 +450,7 @@ contexts:
         1: punctuation.definition.fenced.markdown
         2: variable.language.fenced.markdown
         3: punctuation.definition.fenced.markdown
-      embed: scope:text.html.ruby
+      embed: scope:text.html.rails
       embed_scope: markup.raw.block.markdown markup.raw.block.fenced.markdown
       escape: '{{fenced_code_block_end}}'
       escape_captures:
